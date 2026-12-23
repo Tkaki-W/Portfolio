@@ -10,7 +10,9 @@ import { useLang } from "../i18n/LangContext";
 
 // 趣味の写真。増やすときは public/picture に入れて、ここに1行足す
 const photos = [
+    "/picture/travel_pyramid.jpg",
     "/picture/bad.jpg",
+    "/picture/travel_balloon.jpg",
     "/picture/guitar.jpg",
     "/picture/rockin.jpg",
 ];
