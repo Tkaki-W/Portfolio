@@ -27,7 +27,7 @@ export default function Aboutme(){
 
             <motion.section {...show} transition={{ duration: 0.6, ease: "easeOut" }}
                 className="mx-[10%] mt-12 grid items-center gap-8 md:grid-cols-[2fr_3fr] md:gap-12">
-                <img src="/picture/profile.jpg" alt={t.profileAlt} className="w-full max-w-sm mx-auto aspect-[3/4] object-cover rounded-xl shadow-md"/>
+                <img src="/picture/profile.jpg" alt={t.profileAlt} className="w-full max-w-sm mx-auto aspect-[7/8] object-cover rounded-xl shadow-md"/>
                 <div>
                     <h2>{t.greetingTitle}</h2>
                     <div className="mt-6 flex flex-col gap-4 leading-7">

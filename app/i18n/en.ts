@@ -40,7 +40,7 @@ export const en: Dict = {
     "I'm a senior in Modern Mechanical Engineering at Waseda University, and I plan to start my master's at the University of Tokyo in April 2027.",
     "My bachelor's thesis is about a robotic hand that examines skin tumors by touch. I use reinforcement learning to teach it how to pinch the tumors it finds with a camera.",
     "I'm also an intern at a company that makes 3D body scanners, where my work ranges from test automation to analyzing scan data.",
-    "In the future, I want to build robots that support people in their everyday lives. I have plenty of curiosity, and I love getting things done!",
+    "In the future, I want to build technology that supports people, in robotics and beyond. I have plenty of curiosity, and I love getting things done!",
   ],
   hobbyTitle: "Hobbies",
   hobby: [
