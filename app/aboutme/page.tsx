@@ -1,11 +1,21 @@
 "use client"
 import { motion } from 'framer-motion';
+import { Swiper, SwiperSlide } from "swiper/react";
+import { Autoplay, Navigation } from "swiper/modules";
+import "swiper/css";
+import "swiper/css/navigation";
 import styles from "./aboutme.module.css";
 import { slideInFromBottom } from "../history/variants";
 import { useLang } from "../i18n/LangContext";
 
-// 趣味の写真（文は i18n/ja.ts・en.ts の hobbies、同じ順番）
-const hobbyImages = ["/picture/bad.jpg", "/picture/guitar.jpg", "/picture/rockin.jpg"];
+// 趣味の写真。増やすときは public/picture に入れて、ここに1行足す
+const photos = [
+    "/picture/bad.jpg",
+    "/picture/guitar.jpg",
+    "/picture/rockin.jpg",
+];
+// 枚数が少ないとスライダーが一周できないので、8枚以上になるまで繰り返す
+const slides = Array.from({ length: Math.ceil(8 / photos.length) }, () => photos).flat();
 
 export default function Aboutme(){
     const { t } = useLang();
@@ -26,21 +36,28 @@ export default function Aboutme(){
                 </div>
             </motion.section>
 
-            <section className="mx-[10%] mt-24 pb-24">
+            <motion.section {...show} transition={{ duration: 0.6, ease: "easeOut" }} className="mx-[10%] mt-24 pb-24">
                 <h2>{t.hobbyTitle}</h2>
-                <div className="mt-8 grid gap-5 sm:grid-cols-3">
-                    {t.hobbies.map((h, i) => (
-                        <motion.div key={i} {...show} transition={{ duration: 0.6, delay: i * 0.15, ease: "easeOut" }}
-                            className="overflow-hidden rounded-lg border border-gray-200 bg-white text-gray-900 shadow-md">
-                            <img src={hobbyImages[i]} alt={h.title} className="h-[200px] w-full object-cover"/>
-                            <div className="p-6">
-                                <h3>{h.title}</h3>
-                                <p className="mt-3 text-gray-700">{h.body}</p>
-                            </div>
-                        </motion.div>
-                    ))}
+                <div className="mt-6 leading-7">
+                    {t.hobby.map((line, i) => <p key={i}>{line}</p>)}
                 </div>
-            </section>
+                <Swiper
+                    className="mt-8 [--swiper-navigation-color:white] [--swiper-navigation-size:28px] [&_.swiper-button-next]:drop-shadow-lg [&_.swiper-button-prev]:drop-shadow-lg"
+                    modules={[Autoplay, Navigation]}
+                    autoplay={{ delay: 3000, disableOnInteraction: false }}
+                    navigation
+                    loop
+                    spaceBetween={20}
+                    slidesPerView={1}
+                    breakpoints={{ 640: { slidesPerView: 2 }, 1024: { slidesPerView: 3 } }}
+                >
+                    {slides.map((src, i) => (
+                        <SwiperSlide key={i}>
+                            <img src={src} alt="" className="h-[260px] w-full rounded-xl object-cover"/>
+                        </SwiperSlide>
+                    ))}
+                </Swiper>
+            </motion.section>
         </div>
     )
 }
