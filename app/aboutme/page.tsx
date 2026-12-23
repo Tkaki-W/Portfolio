@@ -8,9 +8,11 @@ import { Autoplay, Navigation } from 'swiper/modules';
 import "swiper/css";
 import "swiper/css/navigation";
 import "swiper/css/pagination";
+import { useLang } from "../i18n/LangContext";
 
 
 export default function Aboutme(){
+    const { t } = useLang();
     const images = [
         {src:"picture/bad.jpg"},
         {src:"picture/guitar.jpg"},
@@ -39,21 +41,15 @@ export default function Aboutme(){
                 src="picture/rockin.jpg"/>
             </div>
             <div className={styles.sentence}>
-                <h2>ごあいさつ</h2>
+                <h2>{t.greetingTitle}</h2>
                 <div className={styles.text}>
-                    <p>初めまして、このポートフォリオサイトの制作者のたかきです!</p>
-                    <p>見ていただいてありがとうございます。</p>
-                    <p>大学生に通いながらハードウェア・ソフトウェア関係なしに積極的に取り組んでいます</p>
-                    <p>将来はいろんな人を支えられるような技術開発に携わりたいと思っています</p>
-                    <p>まだまだ未熟ですが、興味と行動力は人一倍あるので頑張ります！</p>
+                    {t.greeting.map((line, i) => <p key={i}>{line}</p>)}
                 </div>
             </div>
             <div className={styles.sentence}>
-                <h3>趣味</h3>
+                <h3>{t.hobbyTitle}</h3>
                 <div className={styles.text}>
-                    <p>普段はバドミントンをしたり、音楽を聴いたりしています。</p>
-                    <p>JPopだとKing Gnu、KPopだとBTSやILLIT、あとはジャズが好きです</p>
-                    <p>ジャズだとビルエバンスやバドパウエルが好きなので同じ趣味の人がいたらうれしいです！</p>
+                    {t.hobby.map((line, i) => <p key={i}>{line}</p>)}
                 </div>
             </div>
             <div className={styles.slider}>
@@ -80,4 +76,4 @@ export default function Aboutme(){
             </div>
         </div>
     )
-}
+}
