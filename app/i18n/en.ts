@@ -33,6 +33,7 @@ export const en: Dict = {
     { title: "Physics club", body: "In my middle and high school physics club, I built a Rube Goldberg machine, a monkey-hunting physics experiment, a wire-maze game, and more." },
     { title: "Unity shooting game", body: "A first-person shooting game made in the lab." },
   ],
+  profileAlt: "Photo of Takaki",
   greetingTitle: "Hello",
   greeting: [
     "Hi, I'm Takaki! Thank you for visiting.",
@@ -42,7 +43,9 @@ export const en: Dict = {
     "In the future, I want to build robots that support people in their everyday lives. I have plenty of curiosity, and I love getting things done!",
   ],
   hobbyTitle: "Hobbies",
-  hobby: [
-    "Badminton and music. I often listen to King Gnu, BTS, and jazz pianists like Bill Evans and Bud Powell.",
+  hobbies: [
+    { title: "Badminton", body: "I sometimes play in tournaments." },
+    { title: "Guitar", body: "I play in the studio." },
+    { title: "Music", body: "I often listen to King Gnu, BTS, and jazz pianists like Bill Evans and Bud Powell." },
   ],
 };

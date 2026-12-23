@@ -1,79 +1,46 @@
 "use client"
-import {Header} from "../header/header";
-import {BlobBackground} from "../top_page/top_page";
 import { motion } from 'framer-motion';
 import styles from "./aboutme.module.css";
-import { Swiper, SwiperSlide } from "swiper/react";
-import { Autoplay, Navigation } from 'swiper/modules';
-import "swiper/css";
-import "swiper/css/navigation";
-import "swiper/css/pagination";
+import { slideInFromBottom } from "../history/variants";
 import { useLang } from "../i18n/LangContext";
 
+// 趣味の写真（文は i18n/ja.ts・en.ts の hobbies、同じ順番）
+const hobbyImages = ["/picture/bad.jpg", "/picture/guitar.jpg", "/picture/rockin.jpg"];
 
 export default function Aboutme(){
     const { t } = useLang();
-    const images = [
-        {src:"picture/bad.jpg"},
-        {src:"picture/guitar.jpg"},
-        {src:"picture/simpa.jpeg"},
-        {src:"picture/illit.webp"},
-        {src:"picture/bud.webp"},
-        {src:"picture/evans.jpg"}
-    ]
+    const show = { variants: slideInFromBottom, initial: "hidden", whileInView: "visible", viewport: { once: true, amount: 0.2 } };
 
     return(
         <div className={styles.aboutme}>
-            <div className = {styles.index_parent}>
-                <motion.div
-                    initial={{opacity: 0}}
-                    animate={{opacity: 1}}
-                    transition={{duration: 3, delay: 0.05}}
-                >
-                    <h1 className = {styles.index}>
-                        About me
-                    </h1>
-                </motion.div>
-            </div>
-            <div className="flex justify-center">
-                <img 
-                className="w-[80vh] object-cover h-[300px] rounded-xl"
-                src="picture/rockin.jpg"/>
-            </div>
-            <div className={styles.sentence}>
-                <h2>{t.greetingTitle}</h2>
-                <div className={styles.text}>
-                    {t.greeting.map((line, i) => <p key={i}>{line}</p>)}
+            <h1 className={styles.index}>About me</h1>
+
+            <motion.section {...show} transition={{ duration: 0.6, ease: "easeOut" }}
+                className="mx-[10%] mt-12 grid items-center gap-8 md:grid-cols-[2fr_3fr] md:gap-12">
+                <img src="/picture/profile.jpg" alt={t.profileAlt} className="w-full max-w-sm mx-auto aspect-[4/5] object-cover rounded-xl shadow-md"/>
+                <div>
+                    <h2>{t.greetingTitle}</h2>
+                    <div className="mt-6 flex flex-col gap-4 leading-7">
+                        {t.greeting.map((line, i) => <p key={i}>{line}</p>)}
+                    </div>
                 </div>
-            </div>
-            <div className={styles.sentence}>
-                <h3>{t.hobbyTitle}</h3>
-                <div className={styles.text}>
-                    {t.hobby.map((line, i) => <p key={i}>{line}</p>)}
+            </motion.section>
+
+            <section className="mx-[10%] mt-24 pb-24">
+                <h2>{t.hobbyTitle}</h2>
+                <div className="mt-8 grid gap-5 sm:grid-cols-3">
+                    {t.hobbies.map((h, i) => (
+                        <motion.div key={i} {...show} transition={{ duration: 0.6, delay: i * 0.15, ease: "easeOut" }}
+                            className="overflow-hidden rounded-lg border border-gray-200 bg-white text-gray-900 shadow-md">
+                            <img src={hobbyImages[i]} alt={h.title} className="h-[200px] w-full object-cover"/>
+                            <div className="p-6">
+                                <h3>{h.title}</h3>
+                                <p className="mt-3 text-gray-700">{h.body}</p>
+                            </div>
+                        </motion.div>
+                    ))}
                 </div>
-            </div>
-            <div className={styles.slider}>
-            <Swiper 
-                modules={[Autoplay, Navigation]}
-                autoplay={{ delay: 3000, disableOnInteraction:false }}
-                slidesPerView={1}
-                spaceBetween={100}
-                allowTouchMove={false}
-                simulateTouch={false}
-                breakpoints={{
-                    800 :{slidesPerView:2},
-                    1200 :{slidesPerView:3},
-                    1800 :{slidesPerView:4},
-                }}  
-                loop={true}>
-                    {images.map((img, index)=>(
-                        <SwiperSlide key={index}>
-                            <img src={img.src} className="w-[300px] object-cover h-[300px] rounded-xl mx-auto"/>
-                        </SwiperSlide>
-                    )
-                    )}
-            </Swiper>
-            </div>
+            </section>
         </div>
     )
-}
+}
