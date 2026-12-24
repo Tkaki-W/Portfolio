@@ -20,8 +20,8 @@ export const en: Dict = {
   ],
   researchTitle: "Research",
   research: [
-    { title: "Palpation robot (bachelor's thesis)", body: "A robot that finds skin tumors with a camera and pinches them with two fingers. Adding reinforcement learning raised the success rate on ellipsoidal tumors from 33% to 92% in simulation." },
-    { title: "StartDash (five-finger hand)", body: "A robotic hand that grasps objects by touch. It learned by imitating a person, then practiced on the real hand with reinforcement learning, and succeeded in 10 out of 10 grasps." },
+    { title: "Palpation robot (bachelor's thesis)", body: "Research on palpating skin tumors with a robotic hand equipped with tactile sensors. From the tumor position and shape measured by a camera, the system computes a two-finger pinch pose that brings the full sensor surface into contact with the tumor. A policy that corrects this pose was trained with reinforcement learning (PPO) in MuJoCo simulation and then used to control the real robot." },
+    { title: "StartDash (five-finger hand)", body: "Research on a five-finger robotic hand that grasps objects using tactile feedback. A policy learned from human demonstrations through imitation learning initializes the reinforcement learning actor, and PPO on the real hand then improves the grasping motion." },
   ],
   productTitle: "Projects",
   products: [
